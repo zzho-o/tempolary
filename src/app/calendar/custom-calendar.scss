@@ -1,0 +1,171 @@
+// react-big-calendar의 기본 스타일을 import
+@import 'react-big-calendar/lib/sass/styles';
+@import 'react-big-calendar/lib/addons/dragAndDrop/styles';
+
+// 변수 오버라이드 (예: 색상 및 크기 커스터마이징)
+$rbc-today-bg: #e6f3ff; // 오늘 날짜 배경색
+$rbc-event-bg: #3174ad; // 이벤트 배경색
+$rbc-event-color: #fff; // 이벤트 텍스트 색상
+$rbc-toolbar-height: 60px; // 툴바 높이
+
+// 추가적인 커스텀 스타일
+.rbc-calendar {
+  font-family: 'Arial', sans-serif;
+
+  // 캘린더 왼쪽 border 제거
+  .rbc-time-view {
+    border-left: none;
+  }
+
+  // 캘린더 오늘 배경색 제거
+  .rbc-today {
+    background-color: transparent;
+  }
+
+  // 캘린더 모서리 radius 추가 및 border 색상 변경
+  .rbc-month-view {
+    border-radius: 14px;
+    border-color: #F7F7F7;
+    overflow: hidden;
+
+    .rbc-month-header {
+      background-color: #F7F7F7;
+
+      .rbc-header {
+        display: flex;
+        width: 170px;
+        padding: 6px 14px;
+        justify-content: center;
+        align-items: center;
+        border-color: #F7F7F7;
+
+        font-size: 18px;
+      }
+    }
+  }
+  .rbc-time-view {
+    border-color: #F7F7F7;
+    border-top: none;
+
+    .rbc-time-header-cell {
+      background-color: #F7F7F7;
+    }
+
+    .rbc-time-header-content,
+    .rbc-header,
+    .rbc-time-content,
+    .rbc-timeslot-group {
+      border-color: #F7F7F7;
+    }
+
+    .rbc-label {
+      color: rgba(70, 71, 76, 0.84);
+    }
+
+    .rbc-time-slot {
+      border-color: transparent;
+    }
+
+    .rbc-time-slot-group {
+      border-color: #F7F7F7;
+    }
+
+    .rbc-time-header.rbc-overflowing {
+      border-color: transparent;
+    }
+
+    // 이벤트 라벨 숨기기
+    .rbc-event {
+      border: none
+    }
+
+    .rbc-event-label {
+      display: none;
+    }
+  }
+
+  // header border 제거
+  .rbc-header+.rbc-header {
+    border-left: none;
+  }
+
+  // border 색상 변경 
+  .rbc-day-bg,
+  .rbc-month-row {
+    border-color: #F7F7F7;
+  }
+
+  // 이전달 다음달 배경색 제거
+  .rbc-off-range-bg {
+    background-color: transparent;
+  }
+
+  // 달력 padding
+  .rbc-month-row {
+    padding: 8px 0;
+    .rbc-date-cell {
+      .rbc-button-link {
+        display: flex;
+        border-radius: 4px;
+        align-items: center;
+        justify-content: center;
+        margin: 0 7px 12px;
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+  }
+  .rbc-show-more {
+    margin: 0 7px;
+  }
+
+  // 일정 글씨 색 변경 및 배경색 조절
+  .rbc-event {
+    color: #000;
+    background-color: transparent;
+  }
+
+  .rbc-event-label {
+    color: #000;
+  }
+
+  // 오늘 날짜 커스텀
+  .rbc-current {
+    .rbc-button-link {
+      background-color: #0626A9;
+      color: #fff;
+    }
+  }
+}
+
+// 이벤트 팝업 스타일
+.rbc-overlay {
+  background-color: #fff;
+  border-radius: 14px;
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  width: 300px;
+
+  // 이벤트 팝업 헤더 스타일
+  .rbc-overlay-header {
+    background-color: #fff;
+    border-bottom: none;
+  }
+
+  // 이벤트 팝업 내용 스타일
+  .rbc-overlay-content {
+    padding: 16px;
+  }
+
+  .rbc-event-continues-after {
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 2px;
+  }
+
+  // 팝업 이벤트 배경색 조절
+  .rbc-event {
+    color: #000;
+    background-color: transparent;
+  }
+}
